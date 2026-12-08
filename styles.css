@@ -247,43 +247,13 @@ h3 {
   align-items: center;
 }
 
-.media-slot {
-  display: grid;
-  min-width: 0;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--media-line);
-  border-radius: 0.7rem;
-  background-color: var(--tint);
-  background-image:
-    linear-gradient(var(--media-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--media-line) 1px, transparent 1px);
-  background-position: center;
-  background-size: 1.25rem 1.25rem;
-  color: var(--accent);
-}
-
-.media-slot span {
-  max-width: calc(100% - 1rem);
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--media-line);
-  border-radius: 0.375rem;
-  background: var(--surface);
-  font-size: 0.8125rem;
-  font-weight: 650;
-  text-align: center;
-}
-
-.media-slot img {
+.portrait,
+.project-diagram img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  border-radius: 0.7rem;
 }
-
-.portrait-slot {
-  aspect-ratio: 1;
-}
-
 .entry-meta {
   margin-top: 0.4rem;
   color: var(--muted);
@@ -333,16 +303,24 @@ h3 {
 
 .project-body {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
-  gap: clamp(1rem, 3vw, 2rem);
-  align-items: start;
+  gap: 1.3rem;
   margin-top: 1.3rem;
 }
 
-.simulation-slot {
-  aspect-ratio: 16 / 10;
+.project-diagram {
+  min-width: 0;
+  margin: 0;
 }
 
+.project-diagram a {
+  display: block;
+}
+
+.project-diagram figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
 .project-details {
   display: grid;
   gap: 1.15rem;
@@ -392,10 +370,6 @@ h3 {
   .portfolio-section {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .project-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 32rem) {
@@ -419,7 +393,7 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .portrait-slot {
+  .portrait {
     width: min(10rem, 100%);
   }
 }
